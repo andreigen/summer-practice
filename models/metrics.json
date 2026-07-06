@@ -1,0 +1,70 @@
+{
+  "target": "log1p(view_count)",
+  "problem_type": "regression",
+  "best_model": "Ridge",
+  "uses_scaler": true,
+  "features": [
+    "duration_sec",
+    "log_duration",
+    "title_length",
+    "title_word_count",
+    "title_upper_ratio",
+    "has_tags",
+    "tag_count",
+    "publish_hour",
+    "publish_dayofweek",
+    "log_subscribers",
+    "log_channel_videos",
+    "log_channel_total_views",
+    "category_id",
+    "category_Film & Entertainment",
+    "category_Gaming",
+    "category_Music",
+    "category_Other"
+  ],
+  "data_leakage_control": "like_count, comment_count, engagement_rate and comment_rate are excluded from predictors",
+  "metrics": [
+    {
+      "name": "Ridge",
+      "uses_scaler": true,
+      "cv_rmse_log": 0.7806138054148268,
+      "cv_r2": 0.09611666020977246,
+      "test_mae_log": 0.651451424211821,
+      "test_rmse_log": 0.8525943292319794,
+      "test_r2": 0.08466676829997521
+    },
+    {
+      "name": "RandomForest",
+      "uses_scaler": false,
+      "cv_rmse_log": 0.8266147133584972,
+      "cv_r2": -0.014259978117416593,
+      "test_mae_log": 0.6581609585250068,
+      "test_rmse_log": 0.8651345678683147,
+      "test_r2": 0.05754270349654045
+    },
+    {
+      "name": "GradientBoosting",
+      "uses_scaler": false,
+      "cv_rmse_log": 0.908628227526415,
+      "cv_r2": -0.21173413312135625,
+      "test_mae_log": 0.7188207651577593,
+      "test_rmse_log": 0.9223027532908898,
+      "test_r2": -0.07112797160021245
+    },
+    {
+      "name": "RandomForest GridSearch",
+      "uses_scaler": false,
+      "cv_rmse_log": null,
+      "cv_r2": 0.05337044573165126,
+      "test_mae_log": 0.6379854634321986,
+      "test_rmse_log": 0.8412934322906093,
+      "test_r2": 0.10877092239544339,
+      "best_params": {
+        "max_depth": 8,
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "n_estimators": 100
+      }
+    }
+  ]
+}
